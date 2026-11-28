@@ -13,6 +13,7 @@
 //
 // Dica: os elementos que você vai precisar já têm id ou classe no index.html.
 // ============================================================
+// CLOCK:
 const clock =document.querySelector ("#clock");
 function updateClock() {
     const now = new Date();
@@ -29,3 +30,10 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+//BUTTONS
+const projectsIcon = document.querySelector('.icon[data-window="win-projetos"]');
+const projectsWindow = document.querySelector("#win-projetos");
+
+projectsIcon.addEventListener("dblclick", function () {
+    projectsWindow.classList.remove("hidden");
+});
