@@ -58,3 +58,12 @@ closeButtons.forEach(function (button) {
         win.classList.add("hidden");
     });
 });
+
+const minButtons = document.querySelectorAll(".btn-min");
+
+minButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+       const win = button.closest(".window");
+        win.classList.add("hidden");
+    });
+});
