@@ -39,3 +39,12 @@ icons.forEach(function (icon) {
         win.classList.remove("hidden");
     });
 });
+
+const openButtons = document.querySelectorAll(".actions [data-window], .start-menu [data-window]");
+
+openButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const win = document.getElementById(button.dataset.window);
+        win.classList.remove("hidden");
+    });
+});
