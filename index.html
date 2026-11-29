@@ -179,14 +179,17 @@ FORMAÇÃO
   </div>
 
   <!-- ===================== BARRA DE TAREFAS ===================== -->
-  <footer class="taskbar">
-    <button class="start-btn" id="start-btn">Iniciar</button>
-    <div class="task-apps" id="task-apps">
-      <button class="task-btn active" data-window="win-sobre">sobre_mim.exe</button>
-      <button class="task-btn" data-window="win-terminal">stack.bat</button>
-    </div>
-    <span class="clock" id="clock">00:00</span>
-  </footer>
+ <footer class="taskbar">
+  <button class="start-btn" id="start-btn">Iniciar</button>
+  <div class="task-apps" id="task-apps">
+    <button class="task-btn active" data-window="win-sobre">sobre_mim.exe</button>
+    <button class="task-btn" data-window="win-terminal">stack.bat</button>
+    <button class="task-btn hidden" data-window="win-projetos">C:\Projetos</button>
+    <button class="task-btn hidden" data-window="win-curriculo">curriculo.txt</button>
+    <button class="task-btn hidden" data-window="win-contato">Nova mensagem</button>
+  </div>
+  <span class="clock" id="clock">00:00</span>
+</footer>
 
   <script src="script.js"></script>
 </body>

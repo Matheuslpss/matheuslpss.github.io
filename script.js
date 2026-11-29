@@ -30,13 +30,29 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
 //BUTTONS
+function openWindow(id) {
+    const win = document.getElementById(id);
+    win.classList.remove("hidden");
+
+    const taskButton = document.querySelector(`.task-btn[data-window="${id}"]`);
+    taskButton.classList.remove("hidden");
+}
+
+function closeWindow(id) {
+    const win = document.getElementById(id);
+    win.classList.add("hidden");
+
+    const taskButton = document.querySelector(`.task-btn[data-window="${id}"]`);
+    taskButton.classList.add("hidden");
+}
+
 const icons = document.querySelectorAll(".icon");
 
 icons.forEach(function (icon) {
     icon.addEventListener("dblclick", function () {
-        const win = document.getElementById(icon.dataset.window);
-        win.classList.remove("hidden");
+        openWindow(icon.dataset.window);
     });
 });
 
@@ -44,7 +60,32 @@ const openButtons = document.querySelectorAll(".actions [data-window], .start-me
 
 openButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-        const win = document.getElementById(button.dataset.window);
-        win.classList.remove("hidden");
+        openWindow(button.dataset.window);
+    });
+});
+
+const closeButtons = document.querySelectorAll(".btn-close");
+
+closeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const win = button.closest(".window");
+        closeWindow(win.id);
+    });
+});
+
+const minButtons = document.querySelectorAll(".btn-min");
+
+minButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const win = button.closest(".window");
+        win.classList.add("hidden");
+    });
+});
+
+const taskButtons = document.querySelectorAll(".task-btn");
+
+taskButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        openWindow(button.dataset.window);
     });
 });
