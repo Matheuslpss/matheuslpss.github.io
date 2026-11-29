@@ -1,6 +1,6 @@
 # Portfólio Matheus Lopes
 
-Este projeto é uma vitrine sobre mim na área de tecnologia: um portfólio pessoal no estilo área de trabalho retrô dos anos 90.
+Este projeto é uma vitrine sobre mim na área de tecnologia: um portfólio pessoal no estilo da área de trabalho do Windows XP.
 
 🔗 **Acesse:** https://matheuslpss.github.io/
 
