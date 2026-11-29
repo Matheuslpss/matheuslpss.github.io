@@ -119,3 +119,34 @@ windows.forEach(function (win) {
         focusWindow(win);
     });
 });
+
+const titleBars = document.querySelectorAll(".title-bar");
+
+titleBars.forEach(function (bar) {
+    bar.addEventListener("pointerdown", function (event) {
+        if (event.target.closest("button")) {
+            return;
+        }
+
+        const win = bar.closest(".window");
+        const distanceX = event.clientX - win.offsetLeft;
+        const distanceY = event.clientY - win.offsetTop;
+
+        bar.setPointerCapture(event.pointerId);
+
+        function moveWindow(moveEvent) {
+            const newLeft = moveEvent.clientX - distanceX;
+            const newTop = Math.max(0, moveEvent.clientY - distanceY);
+            win.style.left = newLeft + "px";
+            win.style.top = newTop + "px";
+        }
+
+        function stopMoving() {
+            bar.removeEventListener("pointermove", moveWindow);
+            bar.removeEventListener("pointerup", stopMoving);
+        }
+
+        bar.addEventListener("pointermove", moveWindow);
+        bar.addEventListener("pointerup", stopMoving);
+    });
+});
