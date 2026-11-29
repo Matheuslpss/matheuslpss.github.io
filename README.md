@@ -12,10 +12,9 @@ Este projeto é uma vitrine sobre mim na área de tecnologia: um portfólio pess
 - Janela clicada vem pra frente, e as outras ficam inativas
 - Janelas arrastáveis pela barra de título
 - Menu Iniciar que abre e fecha, e fecha ao clicar fora
-
+- Terminal interativo com os comandos help, sobre, stack, projetos, contato e clear
 ## Em desenvolvimento
 
-- Terminal interativo
 - Formulário de contato com validação
 
 ## Tecnologias
