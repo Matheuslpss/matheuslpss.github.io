@@ -150,3 +150,105 @@ titleBars.forEach(function (bar) {
         bar.addEventListener("pointerup", stopMoving);
     });
 });
+
+// START MENU
+const startButton = document.getElementById("start-btn");
+const startMenu = document.getElementById("start-menu");
+
+function closeStartMenu() {
+    startMenu.classList.add("hidden");
+    startButton.classList.remove("pressed");
+}
+
+startButton.addEventListener("click", function () {
+    startMenu.classList.toggle("hidden");
+    startButton.classList.toggle("pressed");
+});
+
+document.addEventListener("click", function (event) {
+    const clickedInsideMenu = startMenu.contains(event.target);
+    const clickedStartButton = startButton.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedStartButton) {
+        closeStartMenu();
+    }
+});
+
+const startMenuItems = startMenu.querySelectorAll("button, a");
+
+startMenuItems.forEach(function (item) {
+    item.addEventListener("click", closeStartMenu);
+});
+
+// TERMINAL
+const terminalForm = document.getElementById("terminal-form");
+const terminalInput = document.getElementById("terminal-input");
+const terminalOutput = document.getElementById("terminal-output");
+const terminalScreen = terminalForm.closest(".terminal");
+
+const commands = {
+    help: [
+        "Comandos disponíveis:",
+        "  sobre     quem sou eu",
+        "  stack     tecnologias que uso",
+        "  projetos  meus projetos",
+        "  contato   como falar comigo",
+        "  clear     limpa a tela"
+    ],
+    sobre: [
+        "Matheus Lopes",
+        "Desenvolvedor full stack com foco em back-end."
+    ],
+    stack: [
+        "NODE.JS     JAVA     PYTHON",
+        "POSTGRES    REDIS    DOCKER",
+        "AWS         REACT"
+    ],
+    projetos: [
+        "1. API de pagamentos",
+        "2. Sistema de agendamentos",
+        "3. Encurtador de links com métricas",
+        "Dê dois cliques na pasta Projetos para ver mais."
+    ],
+    contato: [
+        "Abrindo a janela de contato..."
+    ]
+};
+
+function printLine(text) {
+    const line = document.createElement("div");
+    line.textContent = text;
+    terminalOutput.appendChild(line);
+}
+
+terminalForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const command = terminalInput.value.trim().toLowerCase();
+    terminalInput.value = "";
+
+    printLine("C:\\> " + command);
+
+    if (command === "") {
+        return;
+    }
+
+    if (command === "clear") {
+        terminalOutput.textContent = "";
+        return;
+    }
+
+    const answer = commands[command];
+
+    if (answer) {
+        answer.forEach(printLine);
+    } else {
+        printLine(`'${command}' não é reconhecido como um comando. Digite "help".`);
+    }
+
+    if (command === "contato") {
+        openWindow("win-contato");
+    }
+
+    terminalScreen.scrollTop = terminalScreen.scrollHeight;
+});
