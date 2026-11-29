@@ -11,10 +11,10 @@ Este projeto é uma vitrine sobre mim na área de tecnologia: um portfólio pess
 - Barra de tarefas que mostra as janelas abertas e restaura as        minimizadas
 - Janela clicada vem pra frente, e as outras ficam inativas
 - Janelas arrastáveis pela barra de título
+- Menu Iniciar que abre e fecha, e fecha ao clicar fora
 
 ## Em desenvolvimento
 
-- Menu Iniciar
 - Terminal interativo
 - Formulário de contato com validação
 
