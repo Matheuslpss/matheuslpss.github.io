@@ -196,18 +196,19 @@ const commands = {
         "  clear     limpa a tela"
     ],
     sobre: [
-        "Matheus Lopes",
-        "Desenvolvedor full stack com foco em back-end."
+        "Matheus dos Santos Lopes · Maceió, AL",
+        "Desenvolvedor Full Stack com foco em back-end.",
+        "Java, Spring Boot e Angular."
     ],
     stack: [
-        "NODE.JS     JAVA     PYTHON",
-        "POSTGRES    REDIS    DOCKER",
-        "AWS         REACT"
+        "JAVA  SPRING BOOT  ANGULAR",
+        "TYPESCRIPT  JAVASCRIPT  NODE.JS",
+        "POSTGRESQL  MYSQL  DOCKER  GIT"
     ],
     projetos: [
-        "1. API de pagamentos",
-        "2. Sistema de agendamentos",
-        "3. Encurtador de links com métricas",
+        "1. Cardápio Digital e Gestão de Pedidos (Angular + Spring Boot)",
+        "2. Site para Pousada",
+        "3. Portfólio retrô (este site)",
         "Dê dois cliques na pasta Projetos para ver mais."
     ],
     contato: [
