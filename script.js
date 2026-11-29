@@ -252,3 +252,53 @@ terminalForm.addEventListener("submit", function (event) {
 
     terminalScreen.scrollTop = terminalScreen.scrollHeight;
 });
+
+// CONTACT FORM
+const contactForm = document.getElementById("contact-form");
+const nameInput = document.getElementById("c-nome");
+const emailInput = document.getElementById("c-email");
+const messageInput = document.getElementById("c-msg");
+const formStatus = document.getElementById("form-status");
+
+const myEmail = "matheuslopesmtb@gmail.com";
+
+contactForm.noValidate = true;
+
+function showStatus(text, type) {
+    formStatus.textContent = text;
+    formStatus.classList.remove("error", "ok");
+    formStatus.classList.add(type);
+}
+
+contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
+
+    if (name === "" || email === "" || message === "") {
+        showStatus("Preencha todos os campos.", "error");
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        showStatus("Digite um e-mail válido.", "error");
+        return;
+    }
+
+    if (message.length < 10) {
+        showStatus("A mensagem precisa ter pelo menos 10 caracteres.", "error");
+        return;
+    }
+
+    const subject = `Contato pelo portfólio - ${name}`;
+    const body = `${message}\n\nNome: ${name}\nE-mail: ${email}`;
+    const mailtoLink = `mailto:${myEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoLink;
+
+    showStatus("Abrindo seu programa de e-mail...", "ok");
+    contactForm.reset();
+});
