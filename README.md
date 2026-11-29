@@ -8,12 +8,12 @@ Este projeto é uma vitrine sobre mim na área de tecnologia: um portfólio pess
 - Janelas que abrem com duplo clique nos ícones da área de trabalho
 - Botões que abrem janelas com um clique
 - Janelas que fecham e minimizam
-- Barra de tarefas que mostra as janelas abertas e restaura as minimizadas
+- Barra de tarefas que mostra as janelas abertas e restaura as        minimizadas
+- Janela clicada vem pra frente, e as outras ficam inativas
+- Janelas arrastáveis pela barra de título
 
 ## Em desenvolvimento
 
-- Janela clicada vai pra frente
-- Arrastar janelas pela barra de título
 - Menu Iniciar
 - Terminal interativo
 - Formulário de contato com validação
