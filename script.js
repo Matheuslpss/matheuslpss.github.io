@@ -30,6 +30,7 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+
 //BUTTONS
 const icons = document.querySelectorAll(".icon");
 
@@ -46,5 +47,14 @@ openButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         const win = document.getElementById(button.dataset.window);
         win.classList.remove("hidden");
+    });
+});
+
+const closeButtons = document.querySelectorAll(".btn-close");
+
+closeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const win = button.closest(".window");
+        win.classList.add("hidden");
     });
 });
