@@ -31,9 +31,11 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 //BUTTONS
-const projectsIcon = document.querySelector('.icon[data-window="win-projetos"]');
-const projectsWindow = document.querySelector("#win-projetos");
+const icons = document.querySelectorAll(".icon");
 
-projectsIcon.addEventListener("dblclick", function () {
-    projectsWindow.classList.remove("hidden");
+icons.forEach(function (icon) {
+    icon.addEventListener("dblclick", function () {
+        const win = document.getElementById(icon.dataset.window);
+        win.classList.remove("hidden");
+    });
 });
