@@ -32,12 +32,34 @@ updateClock();
 setInterval(updateClock, 1000);
 
 //BUTTONS
+let topZ = 1;
+
+function focusWindow(win) {
+    topZ = topZ + 1;
+    win.style.zIndex = topZ;
+
+    const allWindows = document.querySelectorAll(".window");
+    allWindows.forEach(function (otherWin) {
+        otherWin.classList.add("inactive");
+    });
+    win.classList.remove("inactive");
+
+    const allTaskButtons = document.querySelectorAll(".task-btn");
+    allTaskButtons.forEach(function (otherButton) {
+        otherButton.classList.remove("active");
+    });
+    const taskButton = document.querySelector(`.task-btn[data-window="${win.id}"]`);
+    taskButton.classList.add("active");
+}
+
 function openWindow(id) {
     const win = document.getElementById(id);
     win.classList.remove("hidden");
 
     const taskButton = document.querySelector(`.task-btn[data-window="${id}"]`);
     taskButton.classList.remove("hidden");
+
+    focusWindow(win);
 }
 
 function closeWindow(id) {
@@ -87,5 +109,13 @@ const taskButtons = document.querySelectorAll(".task-btn");
 taskButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         openWindow(button.dataset.window);
+    });
+});
+
+const windows = document.querySelectorAll(".window");
+
+windows.forEach(function (win) {
+    win.addEventListener("mousedown", function () {
+        focusWindow(win);
     });
 });
