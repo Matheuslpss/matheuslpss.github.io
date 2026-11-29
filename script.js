@@ -13,6 +13,7 @@
 //
 // Dica: os elementos que você vai precisar já têm id ou classe no index.html.
 // ============================================================
+// CLOCK:
 const clock =document.querySelector ("#clock");
 function updateClock() {
     const now = new Date();
@@ -29,3 +30,21 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+//BUTTONS
+const icons = document.querySelectorAll(".icon");
+
+icons.forEach(function (icon) {
+    icon.addEventListener("dblclick", function () {
+        const win = document.getElementById(icon.dataset.window);
+        win.classList.remove("hidden");
+    });
+});
+
+const openButtons = document.querySelectorAll(".actions [data-window], .start-menu [data-window]");
+
+openButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const win = document.getElementById(button.dataset.window);
+        win.classList.remove("hidden");
+    });
+});
