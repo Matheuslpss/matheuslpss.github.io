@@ -40,6 +40,14 @@ function openWindow(id) {
     taskButton.classList.remove("hidden");
 }
 
+function closeWindow(id) {
+    const win = document.getElementById(id);
+    win.classList.add("hidden");
+
+    const taskButton = document.querySelector(`.task-btn[data-window="${id}"]`);
+    taskButton.classList.add("hidden");
+}
+
 const icons = document.querySelectorAll(".icon");
 
 icons.forEach(function (icon) {
@@ -61,7 +69,7 @@ const closeButtons = document.querySelectorAll(".btn-close");
 closeButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         const win = button.closest(".window");
-        win.classList.add("hidden");
+        closeWindow(win.id);
     });
 });
 
@@ -71,5 +79,13 @@ minButtons.forEach(function (button) {
     button.addEventListener("click", function () {
         const win = button.closest(".window");
         win.classList.add("hidden");
+    });
+});
+
+const taskButtons = document.querySelectorAll(".task-btn");
+
+taskButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        openWindow(button.dataset.window);
     });
 });
